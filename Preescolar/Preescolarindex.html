@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌈 Matemáticas Preescolar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Formas flotantes de fondo -->
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+
+  <!-- Encabezado con logo -->
+  <header class="header">
+    <nav class="nav">
+      <a href="./../index.html" class="logo">
+        <div class="logo-icon">🔢</div>
+        Matemáticas Preescolar
+      </a>
+    </nav>
+  </header>
+
+  <!-- Contenedor principal -->
+  <main class="container">
+    <section class="grade-selection screen active">
+      <h1 class="hero-title">🌟 Aprende Jugando</h1>
+      <p class="hero-subtitle">Selecciona tu grado para comenzar la aventura matemática</p>
+
+      <div class="grades-grid">
+        <!-- Primer grado -->
+        <div class="grade-card" onclick="window.location.href='grado.html?grado=1'">
+          <div class="grade-emoji">🐣</div>
+          <h2 class="grade-title">Primer Grado</h2>
+          <div class="grade-age">3 - 4 años</div>
+          <p class="grade-description">Inicia con conceptos básicos: contar, formas y colores. ¡Descubre el mundo de los números!</p>
+        </div>
+
+        <!-- Segundo grado -->
+        <div class="grade-card" onclick="window.location.href='grado.html?grado=2'">
+          <div class="grade-emoji">🧸</div>
+          <h2 class="grade-title">Segundo Grado</h2>
+          <div class="grade-age">4 - 5 años</div>
+          <p class="grade-description">Aprende sumas y restas sencillas con juegos divertidos. ¡Las matemáticas son súper fáciles!</p>
+        </div>
+
+        <!-- Tercer grado -->
+        <div class="grade-card" onclick="window.location.href='grado.html?grado=3'">
+          <div class="grade-emoji">🎓</div>
+          <h2 class="grade-title">Tercer Grado</h2>
+          <div class="grade-age">5 - 6 años</div>
+          <p class="grade-description">Desarrolla habilidades de lógica, patrones y problemas. ¡Conviértete en un genio matemático!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Botón divertido -->
+  <button class="fun-button" onclick="createConfetti()">🎉</button>
+
+  <script>
+    // Efecto de confetti cuando se hace clic en el botón
+    function createConfetti() {
+      const colors = ['#ff6b6b', '#ffd93d', '#6bcf7f', '#4ecdc4', '#9c88ff', '#ff8cc8'];
+      
+      for (let i = 0; i < 50; i++) {
+        const confetti = document.createElement('div');
+        confetti.innerHTML = ['🌟', '⭐', '✨', '🎉', '🎊'][Math.floor(Math.random() * 5)];
+        confetti.style.position = 'fixed';
+        confetti.style.left = Math.random() * window.innerWidth + 'px';
+        confetti.style.top = '-10px';
+        confetti.style.fontSize = '20px';
+        confetti.style.pointerEvents = 'none';
+        confetti.style.zIndex = '10000';
+        confetti.style.animation = `fall 3s linear forwards`;
+        
+        document.body.appendChild(confetti);
+        
+        setTimeout(() => {
+          confetti.remove();
+        }, 3000);
+      }
+    }
+
+    // Añadir animación de caída
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes fall {
+        from { 
+          transform: translateY(-100px) rotate(0deg);
+          opacity: 1;
+        }
+        to { 
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

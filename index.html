@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matemáticas Interactivas • Ale Tec Studios</title>
+    <style>
+        :root {
+            /* Colores principales */
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #06b6d4;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            
+            /* Colores de fondo */
+            --bg-main: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --bg-glass: rgba(51, 65, 85, 0.6);
+            
+            /* Texto */
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            
+            /* Sombras */
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+            
+            /* Bordes */
+            --border-radius: 12px;
+            --border-radius-lg: 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animaciones de entrada */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Background decorativo */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Header */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid rgba(100, 102, 241, 0.2);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            font-size: 1.25rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            animation: float 3s ease-in-out infinite;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        /* Main Container */
+        .container {
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease-out 0.2s both;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            animation: fadeInUp 1s ease-out 0.4s both;
+        }
+
+        /* Statistics */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin: 3rem 0;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Level Cards */
+        .levels-section {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .level-card {
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(100, 102, 241, 0.2);
+            border-radius: var(--border-radius-lg);
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            animation: fadeInUp 1s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .level-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .level-card:hover::before {
+            left: 100%;
+        }
+
+        .level-card:nth-child(1) { animation-delay: 0.1s; }
+        .level-card:nth-child(2) { animation-delay: 0.2s; }
+        .level-card:nth-child(3) { animation-delay: 0.3s; }
+        .level-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .level-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary);
+        }
+
+        .level-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        .level-card:hover .level-icon {
+            transform: scale(1.1) rotate(5deg);
+            animation: pulse 2s infinite;
+        }
+
+        .level-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .level-ages {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .level-description {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .level-topics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            justify-content: center;
+        }
+
+        .topic-tag {
+            background: rgba(100, 102, 241, 0.2);
+            color: var(--primary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid rgba(100, 102, 241, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .level-card:hover .topic-tag {
+            background: rgba(100, 102, 241, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Colores específicos por nivel */
+        .preescolar {
+            --level-color: linear-gradient(135deg, #ff6b6b, #ffd93d);
+            --level-glow: rgba(255, 107, 107, 0.3);
+        }
+
+        .primaria {
+            --level-color: linear-gradient(135deg, #4ecdc4, #44a08d);
+            --level-glow: rgba(78, 205, 196, 0.3);
+        }
+
+        .secundaria {
+            --level-color: linear-gradient(135deg, #667eea, #764ba2);
+            --level-glow: rgba(102, 126, 234, 0.3);
+        }
+
+        .preparatoria {
+            --level-color: linear-gradient(135deg, #f093fb, #f5576c);
+            --level-glow: rgba(240, 147, 251, 0.3);
+        }
+
+        .level-card .level-icon {
+            background: var(--level-color);
+        }
+
+        .level-card:hover {
+            box-shadow: 0 20px 40px var(--level-glow);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--bg-secondary);
+            padding: 3rem 2rem 2rem;
+            margin-top: 4rem;
+            border-top: 1px solid rgba(100, 102, 241, 0.2);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .footer-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .footer-description {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+        }
+
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(100, 102, 241, 0.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .levels-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-container {
+                gap: 2rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .footer-links {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        /* Efectos adicionales */
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .floating-elements::before,
+        .floating-elements::after {
+            content: '📊';
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.1;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        .floating-elements::before {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-elements::after {
+            content: '🧮';
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-elements"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#" class="logo">
+                <div class="logo-icon">➗</div>
+                <span>Matemáticas Interactivas</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#niveles">Niveles</a></li>
+                <li><a href="#about">Acerca de</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <section id="inicio" class="hero-section">
+            <div class="hero-content">
+                <h1 class="hero-title">Matemáticas Interactivas</h1>
+                <p class="hero-subtitle">Aprende jugando desde preescolar hasta preparatoria</p>
+                <p class="hero-description">
+                    Una plataforma educativa diseñada para hacer las matemáticas divertidas y accesibles 
+                    para estudiantes de todas las edades. Cada nivel está cuidadosamente diseñado con 
+                    actividades interactivas y adaptadas a la edad correspondiente.
+                </p>
+            </div>
+
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number">4</span>
+                    <span class="stat-label">Niveles Educativos</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Grados Escolares</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Actividades</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Levels Section -->
+        <section id="niveles" class="levels-section">
+            <h2 class="section-title">Elige tu Nivel</h2>
+            <p class="section-subtitle">
+                Cada nivel está diseñado específicamente para la edad y capacidades de los estudiantes
+            </p>
+
+            <div class="levels-grid">
+                <div class="level-card preescolar" onclick="goToLevel('preescolar')">
+                    <div class="level-icon">🎨</div>
+                    <h3 class="level-title">Preescolar</h3>
+                    <p class="level-ages">3-6 años • 3 grados</p>
+                    <p class="level-description">
+                        Descubre los números y formas básicas a través del juego. 
+                        Actividades coloridas y divertidas para los más pequeños.
+                    </p>
+                    <div class="level-topics">
+                        <span class="topic-tag">Conteo 1-20</span>
+                        <span class="topic-tag">Formas básicas</span>
+                        <span class="topic-tag">Patrones simples</span>
+                        <span class="topic-tag">Comparación</span>
+                    </div>
+                </div>
+
+                <div class="level-card primaria" onclick="goToLevel('primaria')">
+                    <div class="level-icon">📚</div>
+                    <h3 class="level-title">Primaria</h3>
+                    <p class="level-ages">6-12 años • 6 grados</p>
+                    <p class="level-description">
+                        Domina las operaciones básicas y conceptos fundamentales. 
+                        Bases sólidas para el aprendizaje matemático.
+                    </p>
+                    <div class="level-topics">
+                        <span class="topic-tag">Sumas y Restas</span>
+                        <span class="topic-tag">Multiplicación</span>
+                        <span class="topic-tag">División</span>
+                        <span class="topic-tag">Fracciones</span>
+                    </div>
+                </div>
+
+                <div class="level-card secundaria" onclick="goToLevel('secundaria')">
+                    <div class="level-icon">🔬</div>
+                    <h3 class="level-title">Secundaria</h3>
+                    <p class="level-ages">12-15 años • 3 grados</p>
+                    <p class="level-description">
+                        Explora álgebra, geometría y conceptos más avanzados. 
+                        Preparación para matemáticas de nivel superior.
+                    </p>
+                    <div class="level-topics">
+                        <span class="topic-tag">Álgebra básica</span>
+                        <span class="topic-tag">Geometría</span>
+                        <span class="topic-tag">Estadística</span>
+                        <span class="topic-tag">Ecuaciones</span>
+                    </div>
+                </div>
+
+                <div class="level-card preparatoria" onclick="goToLevel('preparatoria')">
+                    <div class="level-icon">🎓</div>
+                    <h3 class="level-title">Preparatoria</h3>
+                    <p class="level-ages">15-18 años • 3 grados</p>
+                    <p class="level-description">
+                        Prepárate para la universidad con cálculo y matemáticas avanzadas. 
+                        Domina conceptos universitarios.
+                    </p>
+                    <div class="level-topics">
+                        <span class="topic-tag">Cálculo diferencial</span>
+                        <span class="topic-tag">Trigonometría</span>
+                        <span class="topic-tag">Funciones</span>
+                        <span class="topic-tag">Límites</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3 class="footer-title">Ale Tec Studios</h3>
+            <p class="footer-description">
+                Creando experiencias educativas innovadoras que transforman la manera 
+                de aprender matemáticas. Tecnología al servicio de la educación.
+            </p>
+            <div class="footer-links">
+                <a href="#privacy">Política de Privacidad</a>
+                <a href="#terms">Términos de Uso</a>
+                <a href="#support">Soporte</a>
+                <a href="#contact">Contacto</a>
+            </div>
+            <div class="footer-copyright">
+                © 2024 Ale Tec Studios. Todos los derechos reservados.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Función para navegar a diferentes niveles
+        function goToLevel(level) {
+            // Aquí puedes agregar la lógica para navegar a diferentes páginas
+            switch(level) {
+                case 'preescolar':
+                    window.location.href = 'Preescolar/Preescolarindex.html';
+                    break;
+                case 'primaria':
+                    window.location.href = 'primaria.html';
+                    break;
+                case 'secundaria':
+                    window.location.href = 'secundaria.html';
+                    break;
+                case 'preparatoria':
+                    window.location.href = 'preparatoria.html';
+                    break;
+                default:
+                    console.log('Nivel no encontrado:', level);
+            }
+        }
+
+        // Animaciones y efectos adicionales
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scroll para navegación
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+
+            // Efecto parallax sutil
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const background = document.querySelector('body::before');
+                if (background) {
+                    background.style.transform = `translateY(${scrolled * 0.1}px)`;
+                }
+            });
+
+            // Intersection Observer para animaciones
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observar elementos para animaciones
+            document.querySelectorAll('.level-card, .stat-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Efectos de hover mejorados
+        document.querySelectorAll('.level-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>

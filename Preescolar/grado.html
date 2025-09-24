@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Selecciona un nivel para disfrutar de un juego educativo y divertido.">
+  <meta name="author" content="Tu Nombre">
+  <title>Niveles - Juego Educativo</title>
+  <link rel="stylesheet" href="css/grado.css">
+</head>
+<body>
+  <!-- Formas flotantes de fondo -->
+  <div class="floating-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+  <div class="background-animation"></div>
+
+  <!-- Encabezado -->
+  <header class="header">
+    <nav class="nav" aria-label="Navegación principal">
+      <a href="Preescolarindex.html" class="logo" aria-label="Volver al inicio">
+        <div class="logo-icon">🎮</div>
+        Volver al inicio
+      </a>
+      <button class="theme-toggle" aria-label="Cambiar tema claro/oscuro">
+        <span class="theme-icon">🌙</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="container">
+    <section class="level-selection" aria-labelledby="gradoTitulo">
+      <h1 id="gradoTitulo" class="hero-title">Niveles Matemáticos</h1>
+      <p class="hero-subtitle">Selecciona un nivel para comenzar a jugar y aprender</p>
+      <div id="nivelesContainer" class="levels-grid" role="grid">
+        <!-- Ejemplo de niveles -->
+        <div class="level-card completed" onclick="startLevel(1)">
+          <div class="level-icon">🔢</div>
+          <h2 class="level-title">Nivel 1</h2>
+          <p class="level-description">Aprende a contar del 1 al 10 con divertidos juegos visuales</p>
+          <div class="level-progress">
+            <div class="level-progress-bar" style="width: 100%"></div>
+          </div>
+          <div class="level-status">Completado ✓</div>
+        </div>
+
+        <div class="level-card" onclick="startLevel(2)">
+          <div class="level-icon">➕</div>
+          <h2 class="level-title">Nivel 2</h2>
+          <p class="level-description">Suma números pequeños de manera fácil y divertida</p>
+          <div class="level-progress">
+            <div class="level-progress-bar" style="width: 60%"></div>
+          </div>
+          <div class="level-status">En progreso - 60%</div>
+        </div>
+
+        <div class="level-card" onclick="startLevel(3)">
+          <div class="level-icon">➖</div>
+          <h2 class="level-title">Nivel 3</h2>
+          <p class="level-description">Aprende a restar de forma sencilla y visual</p>
+          <div class="level-progress">
+            <div class="level-progress-bar" style="width: 0%"></div>
+          </div>
+          <div class="level-status">Sin empezar</div>
+        </div>
+
+        <div class="level-card locked">
+          <div class="level-icon">🔒</div>
+          <h2 class="level-title">Nivel 4</h2>
+          <p class="level-description">Completa el nivel anterior para desbloquear</p>
+          <div class="level-progress">
+            <div class="level-progress-bar" style="width: 0%"></div>
+          </div>
+          <div class="level-status">Bloqueado</div>
+        </div>
+
+        <div class="level-card locked">
+          <div class="level-icon">🔒</div>
+          <h2 class="level-title">Nivel 5</h2>
+          <p class="level-description">Geometría básica: formas y figuras</p>
+          <div class="level-progress">
+            <div class="level-progress-bar" style="width: 0%"></div>
+          </div>
+          <div class="level-status">Bloqueado</div>
+        </div>
+
+        <div class="level-card locked">
+          <div class="level-icon">🔒</div>
+          <h2 class="level-title">Nivel 6</h2>
+          <p class="level-description">Patrones y secuencias matemáticas</p>
+          <div class="level-progress">
+            <div class="level-progress-bar" style="width: 0%"></div>
+          </div>
+          <div class="level-status">Bloqueado</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Botón de ayuda -->
+  <button class="help-button" onclick="showHelp()" aria-label="Mostrar ayuda">
+    ❓
+  </button>
+
+  <script src="js/GradoMain.js"></script>
+</body>
+</html>
